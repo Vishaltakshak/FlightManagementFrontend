@@ -1,0 +1,145 @@
+
+.hero-wrapper {
+  min-height: 100svh; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #f9fafb;
+  padding: 5rem 1.25rem 2rem; 
+  gap: 0;
+  overflow: hidden;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid #bfdbfe;
+  margin-bottom: 1.25rem;
+}
+
+
+.hero-heading {
+  font-size: clamp(2rem, 8vw, 4rem);
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  max-width: 800px;
+  margin-bottom: 1rem;
+}
+
+.hero-highlight {
+  color: #9ca3af; /* gray-400 */
+}
+
+
+.hero-subtext {
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  color: #6b7280;
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 2rem;
+}
+
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;        
+  gap: 0.875rem;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 2.5rem;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 0.875rem 1.75rem;
+  border-radius: 9999px;
+  font-size: 0.975rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--primary, #2563eb);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+}
+
+.btn-secondary {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.btn-secondary:hover {
+  background-color: #d1d5db;
+  transform: translateY(-2px);
+}
+
+.hero-image-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image {
+  width: 90%;         
+  max-width: 720px;
+  height: auto;
+  object-fit: contain;
+
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@media (min-width: 600px) {
+  .hero-actions {
+    flex-direction: row;         
+    max-width: none;
+    width: auto;
+    justify-content: center;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: auto;
+    min-width: 160px;
+  }
+
+  .hero-image {
+    width: 70%;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero-wrapper {
+    padding-top: 6rem;
+  }
+
+  .hero-image {
+    width: 60%;
+  }
+}

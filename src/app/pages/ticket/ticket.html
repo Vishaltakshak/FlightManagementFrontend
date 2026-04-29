@@ -1,0 +1,70 @@
+<main class="min-h-screen bg-gray-50 pb-20">
+  <app-navbar-after-login></app-navbar-after-login>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
+      <h1 class="text-3xl font-bold text-primary mb-2">Your Ticket</h1>
+      <p class="text-gray-500 mb-8">Here are your booking details.</p>
+
+      @if (isLoading) {
+        <div class="text-center py-12">
+          <p class="text-gray-500">Loading ticket...</p>
+        </div>
+      } @else if (errorMessage) {
+        <div class="text-center py-12">
+          <p class="text-red-500 font-medium">{{ errorMessage }}</p>
+          <button routerLink="/show-my-ticket" class="mt-4 px-5 py-2 rounded-xl bg-primary text-white">
+            Go to My Trips
+          </button>
+        </div>
+      } @else if (booking) {
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-gray-200 p-5 bg-blue-50">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Flight Info</h2>
+            <div class="space-y-2 text-sm text-gray-700">
+              <p><span class="font-semibold">Booking ID:</span> {{ booking.bookingId }}</p>
+              <p><span class="font-semibold">Flight Number:</span> {{ booking.flightNumber }}</p>
+              <p><span class="font-semibold">Airline:</span> {{ booking.airlineName }}</p>
+              <p><span class="font-semibold">From:</span> {{ booking.sourceCity }}</p>
+              <p><span class="font-semibold">To:</span> {{ booking.destinationCity }}</p>
+              <p><span class="font-semibold">Departure:</span> {{ booking.departureTime | date:'medium' }}</p>
+              <p><span class="font-semibold">Arrival:</span> {{ booking.arrivalTime | date:'medium' }}</p>
+              <p><span class="font-semibold">Status:</span> {{ booking.status }}</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-gray-200 p-5 bg-green-50">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Passenger Info</h2>
+            <div class="space-y-4">
+              @for (ticket of booking.tickets; track ticket.ticketId) {
+                <div class="rounded-xl bg-white border border-gray-200 p-4">
+                  <p class="text-sm text-gray-700"><span class="font-semibold">Ticket Number:</span> {{ ticket.ticketNumber }}</p>
+                  <p class="text-sm text-gray-700"><span class="font-semibold">Passenger:</span> {{ ticket.passengerFullName }}</p>
+                  <p class="text-sm text-gray-700"><span class="font-semibold">Seat:</span> {{ ticket.seatNumber }}</p>
+                  <p class="text-sm text-gray-700"><span class="font-semibold">Class:</span> {{ ticket.seatClass }}</p>
+                  <p class="text-sm text-gray-700"><span class="font-semibold">Fare:</span> {{ ticket.fare | currency:'INR' }}</p>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-2xl border border-gray-200 p-5 bg-gray-50">
+          <p class="text-lg font-semibold text-gray-800">Total Fare: {{ booking.totalFare | currency:'INR' }}</p>
+          <p class="text-sm text-gray-500 mt-1">Booked on {{ booking.bookingDate | date:'medium' }}</p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button (click)="goToMyTrips()" class="px-5 py-2 rounded-xl bg-gray-800 text-white">
+            Show My Tickets
+          </button>
+          <button routerLink="/homeafterlogin" class="px-5 py-2 rounded-xl border border-primary text-primary">
+            Search More Flights
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</main>
+
+<app-footer-component></app-footer-component>

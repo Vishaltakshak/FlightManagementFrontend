@@ -1,0 +1,49 @@
+<main class="min-h-screen bg-gray-50 pb-20">
+  <app-navbar-after-login></app-navbar-after-login>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
+      <h1 class="text-3xl font-bold text-primary mb-2">My Profile</h1>
+      <p class="text-gray-500 mb-8">Your account details are shown here.</p>
+
+      @if (isLoading) {
+        <div class="text-center py-12">
+          <p class="text-gray-500">Loading profile...</p>
+        </div>
+      } @else if (errorMessage) {
+        <div class="text-center py-12">
+          <p class="text-red-500 font-medium">{{ errorMessage }}</p>
+        </div>
+      } @else if (profile) {
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-blue-50 border border-blue-100 p-5">
+            <p class="text-sm text-gray-500 mb-1">Name</p>
+            <p class="text-lg font-semibold text-gray-800">{{ profile.userName }}</p>
+          </div>
+
+          <div class="rounded-2xl bg-green-50 border border-green-100 p-5">
+            <p class="text-sm text-gray-500 mb-1">Email</p>
+            <p class="text-lg font-semibold text-gray-800">{{ profile.userEmail }}</p>
+          </div>
+
+          <div class="rounded-2xl bg-amber-50 border border-amber-100 p-5">
+            <p class="text-sm text-gray-500 mb-1">Role</p>
+            <p class="text-lg font-semibold text-gray-800">{{ profile.role }}</p>
+          </div>
+
+          <div class="rounded-2xl bg-purple-50 border border-purple-100 p-5">
+            <p class="text-sm text-gray-500 mb-1">Total Bookings</p>
+            <p class="text-lg font-semibold text-gray-800">{{ profile.totalBookings }}</p>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl border border-gray-200 p-5 bg-gray-50">
+          <p class="text-sm text-gray-500 mb-1">Account Created</p>
+          <p class="text-base font-medium text-gray-800">{{ profile.createdAt | date:'mediumDate' }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</main>
+
+<app-footer-component></app-footer-component>

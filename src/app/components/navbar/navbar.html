@@ -1,0 +1,70 @@
+<nav class="flex justify-between items-center px-8 py-3 bg-white">
+
+ 
+  <div routerLink="/" class="flex items-center gap-3 cursor-pointer">
+    <img src="/Assests/Logo.png" alt="" class="h-12 w-auto object-contain scale-110">
+    <p class="text-xl text-primary font-bold">Turbo</p>
+  </div>
+
+ 
+  <ul routerLink="/homeafterlogin" class="hidden md:flex gap-6 items-center bg-gray-100 px-2 rounded-3xl">
+    <li class="text-base font-semibold text-primary hover:bg-primary hover:text-white rounded-3xl px-4 py-2 cursor-pointer transition">
+      Search Flights
+    </li>
+    <li routerLink="/login" class="text-base font-semibold text-primary hover:bg-primary hover:text-white rounded-3xl px-4 py-2 cursor-pointer transition">
+      My Trips
+    </li>
+    <li routerLink="/help-center" class="text-base font-semibold text-primary hover:bg-primary hover:text-white rounded-3xl px-4 py-2 cursor-pointer transition">
+      Help Center
+    </li>
+  </ul>
+
+  <div class="hidden md:flex gap-3 items-center">
+    <button routerLink="/login" class="px-4 py-2 text-primary rounded-3xl hover:bg-gray-200 transition cursor-pointer">
+      Sign In
+    </button>
+    <button routerLink="/register" class="px-5 py-2 bg-gray-800 text-white rounded-3xl hover:bg-gray-900 transition cursor-pointer">
+      Get Started
+    </button>
+  </div>
+
+ 
+  <div class="block md:hidden">
+    <p-button
+      (click)="visible = true"
+      icon="pi pi-bars"
+      styleClass="hamburger-btn"
+    />
+
+    <p-drawer [(visible)]="visible" header="Menu" styleClass="site-drawer" maskStyleClass="site-drawer-mask">
+      <div class="flex flex-col h-full">
+        <ul class="list-none p-4 m-0 flex flex-col gap-2">
+          <li routerLink="/" class="flex items-center gap-3 mb-4 cursor-pointer">
+           
+            <img src="/Assests/Logo.png" alt="" class="h-10 w-auto object-contain">
+            <p class="text-xl text-primary font-bold">Turbo</p>
+           
+          </li>
+          <li routerLink="/homeafterlogin" class="text-base font-semibold text-gray-800 hover:bg-primary hover:text-white rounded-3xl px-4 py-2 cursor-pointer transition cursor-pointer">
+            Search Flights
+          </li>
+          <li routerLink="/" class="text-base font-semibold text-gray-800 hover:bg-primary hover:text-white rounded-3xl px-4 py-2 cursor-pointer transition cursor-pointer">
+            My Trips
+          </li>
+          <li routerLink="/help-center" class="text-base font-semibold text-gray-800 hover:bg-primary hover:text-white rounded-3xl px-4 py-2 cursor-pointer transition cursor-pointer">
+            Help Center
+          </li>
+          <li  class="mt-4 flex flex-col gap-2">
+            <button routerLink="/login" class="w-full px-4 py-2 text-primary border border-primary rounded-3xl hover:bg-gray-100 transition cursor-pointer">
+              Sign In
+            </button>
+            <button routerLink="/register" class="w-full px-5 py-2 bg-gray-800 text-white rounded-3xl hover:bg-gray-900 transition cursor-pointer">
+              Get Started
+            </button>
+          </li>
+        </ul>
+      </div>
+    </p-drawer>
+  </div>
+
+</nav>

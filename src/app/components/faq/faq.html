@@ -1,0 +1,24 @@
+<section class=" md:px-12 bg-white">
+
+  <div class="max-w-7xl mx-auto">
+
+    <h2 class="text-3xl font-bold text-center text-primary mb-10">
+      Frequently Asked Questions
+    </h2>
+    <div class="bg-white">
+
+        <p-accordion>
+          @for (faq of Faqs; track faq.id) {
+            <p-accordion-panel  class ="!bg-white !text-primary !border-gray-300"  [value]="faq.id">
+              <p-accordion-header class ="!bg-white !text-primary !border-gray-300" >{{ faq.question }}</p-accordion-header>
+              <p-accordion-content class ="!bg-white !text-primary !border-gray-300" >
+                <p class="bg-white text-black">{{ faq.answer }}</p>
+              </p-accordion-content>
+            </p-accordion-panel>
+          }
+        </p-accordion>
+    </div>
+
+  </div>
+
+</section>

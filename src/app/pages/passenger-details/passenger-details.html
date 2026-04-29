@@ -1,0 +1,86 @@
+<div class="bg-white rounded-[1rem] shadow-sm border border-gray-200 p-8">
+  <div class="flex items-center gap-4 mb-8 border-b border-gray-100 pb-6">
+    <div class="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center flex-shrink-0">
+      <i class="pi pi-user text-xl text-green-500"></i>
+    </div>
+    <div>
+      <h3 class="text-xl font-bold text-gray-800">Passenger Details</h3>
+      <p class="text-sm text-gray-500">Provide details for the passenger on Seat <strong class="text-gray-700">#{{ seatId }}</strong></p>
+    </div>
+  </div>
+
+  <form [formGroup]="PassengerForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-6">
+    
+    <div class="flex flex-wrap gap-6">
+   
+      <div class="flex flex-col gap-2 flex-1 min-w-[150px]">
+        <label for="firstName" class="text-sm font-semibold text-gray-700">First Name</label>
+        <div class="relative flex items-center border rounded-xl bg-gray-50 transition-all focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-100 focus-within:bg-white"
+             [ngClass]="{'border-red-500 bg-red-50 focus-within:ring-red-100': PassengerForm.get('firstName')?.invalid && PassengerForm.get('firstName')?.touched, 'border-gray-300': !(PassengerForm.get('firstName')?.invalid && PassengerForm.get('firstName')?.touched)}">
+          <i class="pi pi-id-card absolute left-4 text-gray-400"></i>
+          <input id="firstName" type="text" formControlName="firstName" class="w-full py-3 pr-4 pl-11 bg-transparent border-none outline-none text-gray-800" >
+        </div>
+        @if (PassengerForm.get('firstName')?.invalid && PassengerForm.get('firstName')?.touched) {
+          <span class="text-xs text-red-500 mt-1">First name is required</span>
+        }
+      </div>
+
+     
+      <div class="flex flex-col gap-2 flex-1 min-w-[150px]">
+        <label for="lastName" class="text-sm font-semibold text-gray-700">Last Name</label>
+        <div class="relative flex items-center border rounded-xl bg-gray-50 transition-all focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-100 focus-within:bg-white"
+             [ngClass]="{'border-red-500 bg-red-50 focus-within:ring-red-100': PassengerForm.get('lastName')?.invalid && PassengerForm.get('lastName')?.touched, 'border-gray-300': !(PassengerForm.get('lastName')?.invalid && PassengerForm.get('lastName')?.touched)}">
+          <i class="pi pi-id-card absolute left-4 text-gray-400"></i>
+          <input id="lastName" type="text" formControlName="lastName" class="w-full py-3 pr-4 pl-11 bg-transparent border-none outline-none text-gray-800">
+        </div>
+        @if (PassengerForm.get('lastName')?.invalid && PassengerForm.get('lastName')?.touched) {
+          <span class="text-xs text-red-500 mt-1">Last name is required</span>
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-6">
+      <div class="flex flex-col gap-2 flex-1 min-w-[150px]">
+        <label for="age" class="text-sm font-semibold text-gray-700">Age</label>
+        <div class="relative flex items-center border rounded-xl bg-gray-50 transition-all focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-100 focus-within:bg-white"
+             [ngClass]="{'border-red-500 bg-red-50 focus-within:ring-red-100': PassengerForm.get('age')?.invalid && PassengerForm.get('age')?.touched, 'border-gray-300': !(PassengerForm.get('age')?.invalid && PassengerForm.get('age')?.touched)}">
+          <input id="age" type="number" formControlName="age" class="w-full py-3 px-4 text-center bg-transparent border-none outline-none text-gray-800" placeholder="e.g. 25" min="0" max="100">
+        </div>
+        @if (PassengerForm.get('age')?.invalid && PassengerForm.get('age')?.touched) {
+          <span class="text-xs text-red-500 mt-1">Age is required (0-100)</span>
+        }
+      </div>
+
+      <div class="flex flex-col gap-2 flex-1 min-w-[150px]">
+        <label for="type" class="text-sm font-semibold text-gray-700">Passenger Type</label>
+        <div class="relative flex items-center border border-gray-300 rounded-xl bg-gray-50 transition-all focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-100 focus-within:bg-white">
+          <select id="type" formControlName="type" class="w-full py-3 pl-4 pr-10 bg-transparent border-none outline-none text-gray-800 appearance-none cursor-pointer">
+            <option [ngValue]="0">Adult</option>
+            <option [ngValue]="1">Child</option>
+            <option [ngValue]="2">Infant</option>
+          </select>
+          <span class="absolute right-4 text-gray-400 pointer-events-none">▾</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 flex-1 min-w-[150px]">
+        <label for="gender" class="text-sm font-semibold text-gray-700">Gender</label>
+        <div class="relative flex items-center border border-gray-300 rounded-xl bg-gray-50 transition-all focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-100 focus-within:bg-white">
+          <select id="gender" formControlName="gender" class="w-full py-3 pl-4 pr-10 bg-transparent border-none outline-none text-gray-800 appearance-none cursor-pointer">
+            <option [ngValue]="0">Male</option>
+            <option [ngValue]="1">Female</option>
+            <option [ngValue]="2">Other</option>
+          </select>
+          <span class="absolute right-4 text-gray-400 pointer-events-none">▾</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 pt-4 border-t border-gray-100 flex justify-end">
+      <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white py-3 px-6 rounded-xl font-semibold flex items-center gap-2 shadow-sm hover:shadow transition-all">
+        Book Flight
+      </button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,329 @@
+/* ── Page wrapper ──────────────────────────────────────────────────── */
+main {
+  background-image: url('/Assests/dashBoard.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+/* ── Hero section ──────────────────────────────────────────────────── */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem 1rem 3rem;
+  min-height: calc(100vh - 64px); /* subtract navbar height */
+}
+
+.hero-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Hero title ────────────────────────────────────────────────────── */
+.hero-title {
+  font-size: clamp(1.8rem, 6vw, 4rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+  margin-top: 2rem;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  line-height: 1.15;
+  padding: 0 1rem;
+}
+
+/* ── Search card ───────────────────────────────────────────────────── */
+.search-card {
+  width: 95vw;
+  max-width: 1200px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35), 0 4px 16px rgba(0, 0, 0, 0.1);
+  border-radius: 1rem;
+  padding: 1.75rem 1.5rem;
+  text-align: left;
+  backdrop-filter: blur(12px);
+}
+
+.search-card-title {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.25rem;
+}
+
+.search-card-subtitle {
+  font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+  color: #4b5563;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Search fields grid ────────────────────────────────────────────── */
+/* Mobile first: single column */
+.search-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* ── Field labels ──────────────────────────────────────────────────── */
+.field-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Selects & inputs ──────────────────────────────────────────────── */
+.select-wrapper {
+  position: relative;
+}
+
+.field-select,
+.field-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  color: #1e293b;
+  background: #fff;
+  -webkit-appearance: none;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  cursor: pointer;
+}
+
+.field-select:focus,
+.field-input:focus {
+  border-color: #3b82f6;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.field-select.invalid,
+.field-input.invalid {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.select-arrow {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+.field-error {
+  font-size: 0.75rem;
+  color: #ef4444;
+  font-weight: 500;
+}
+
+/* ── Search button ─────────────────────────────────────────────────── */
+.search-btn-group {
+  justify-content: flex-end;
+}
+
+.search-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  white-space: nowrap;
+  width: 100%;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}
+
+.search-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+  transform: translateY(-1px);
+}
+
+.search-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ── Datepicker theming ────────────────────────────────────────────── */
+.p-datepicker {
+  background-color: white !important;
+  color: #1f2937 !important;
+}
+
+.custom-datepicker .p-datepicker-trigger {
+  background-color: white !important;
+  color: #1f2937 !important;
+  border: none;
+}
+
+/* ── Responsive breakpoints ────────────────────────────────────────── */
+
+/* Tablet: 2-column grid */
+@media (min-width: 640px) {
+  .hero-section {
+    padding: 2.5rem 1.5rem 3rem;
+  }
+
+  .search-card {
+    padding: 2rem 2rem;
+  }
+
+  .search-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-btn-group {
+    grid-column: span 2;
+  }
+}
+
+/* Desktop: 4-column inline layout */
+@media (min-width: 1024px) {
+  .hero-section {
+    padding: 3rem 2rem 4rem;
+  }
+
+  .hero-title {
+    margin-top: 4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .search-card {
+    padding: 2rem 2.5rem;
+  }
+
+  .search-fields {
+    grid-template-columns: 1fr 1fr 1fr auto;
+  }
+
+  .search-btn-group {
+    grid-column: unset;
+    align-self: end;
+  }
+
+  .search-btn {
+    width: auto;
+    min-width: 160px;
+  }
+}
+
+/* ── PrimeNG datepicker panel overrides ────────────────────────────── */
+:host ::ng-deep .p-datepicker-panel {
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+:host ::ng-deep .p-datepicker-header {
+  background: #ffffff;
+  color: #1f2937;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 0.75rem 1rem;
+}
+
+:host ::ng-deep .p-datepicker-dropdown {
+  filter: invert();
+}
+
+:host ::ng-deep .p-datepicker-input {
+  background-color: white;
+  color: #1f2937;
+}
+
+:host ::ng-deep .p-datepicker-title {
+  color: #1f2937;
+  font-weight: 700;
+}
+
+:host ::ng-deep .p-datepicker-prev-button,
+:host ::ng-deep .p-datepicker-next-button {
+  color: #475569;
+  background: transparent;
+  border: none;
+}
+
+:host ::ng-deep .p-datepicker-prev-button:hover,
+:host ::ng-deep .p-datepicker-next-button:hover {
+  background: #f1f5f9;
+  color: #1f2937;
+  border-radius: 0.5rem;
+}
+
+:host ::ng-deep .p-ripple {
+  color: #1f2937;
+}
+
+:host ::ng-deep .p-datepicker-weekday {
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+:host ::ng-deep .p-datepicker-day-cell {
+  padding: 0.15rem;
+}
+
+:host ::ng-deep .p-datepicker-day {
+  background: transparent;
+  color: #1f2937;
+  border-radius: 0.5rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+:host ::ng-deep .p-datepicker-day:hover:not(.p-disabled) {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+:host ::ng-deep .p-datepicker-day.p-datepicker-day-selected {
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+:host ::ng-deep .p-datepicker-day.p-datepicker-today > span {
+  border: 2px solid #2563eb;
+  color: #2563eb;
+  font-weight: 700;
+  background: transparent;
+}
+
+:host ::ng-deep .p-datepicker-day.p-disabled {
+  color: #75787c;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+:host ::ng-deep .p-datepicker .p-datepicker-input-icon-container {
+  color: #475569;
+}

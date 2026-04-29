@@ -1,1 +1,40 @@
 /* You can add global styles to this file, and also import other style files */
+@import "ngx-toastr/toastr";
+@import "tailwindcss";
+@config "../tailwind.config.js";
+@import "primeicons/primeicons.css";
+
+.site-drawer {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+.site-drawer .p-drawer-header {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.site-drawer .p-drawer-title {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+.site-drawer .p-drawer-content {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+.site-drawer .p-drawer-close-button {
+  color: #1f2937 !important;
+  background: transparent !important;
+}
+
+.site-drawer .p-drawer-close-button:hover {
+  background: #f3f4f6 !important;
+  color: #111827 !important;
+}
+
+.site-drawer-mask {
+  background: rgba(15, 23, 42, 0.2) !important;
+}

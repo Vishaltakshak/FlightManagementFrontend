@@ -1,0 +1,52 @@
+<main class="min-h-screen bg-gray-50 pb-20">
+  <app-navbar-after-login></app-navbar-after-login>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
+      <h1 class="text-3xl font-bold text-primary mb-2">Show My Tickets</h1>
+      <p class="text-gray-500 mb-8">These are your booked flights.</p>
+
+      @if (isLoading) {
+        <div class="text-center py-12">
+          <p class="text-gray-500">Loading bookings...</p>
+        </div>
+      } @else if (errorMessage) {
+        <div class="text-center py-12">
+          <p class="text-red-500 font-medium">{{ errorMessage }}</p>
+        </div>
+      } @else if (bookings.length === 0) {
+        <div class="text-center py-12">
+          <p class="text-gray-500">You do not have any bookings yet.</p>
+          <button routerLink="/homeafterlogin" class="mt-4 px-5 py-2 rounded-xl bg-primary text-white">
+            Search Flights
+          </button>
+        </div>
+      } @else {
+        <div class="grid gap-5">
+          @for (booking of bookings; track booking.bookingId) {
+            <div class="rounded-2xl border border-gray-200 p-5 bg-gray-50">
+              <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                  <p class="text-lg font-semibold text-gray-800">{{ booking.sourceCity }} to {{ booking.destinationCity }}</p>
+                  <p class="text-sm text-gray-500 mt-1">{{ booking.flightNumber }} • {{ booking.airlineName }}</p>
+                  <p class="text-sm text-gray-500 mt-1">Departure: {{ booking.departureTime | date:'medium' }}</p>
+                  <p class="text-sm text-gray-500 mt-1">Status: {{ booking.status }}</p>
+                </div>
+
+                <div class="text-left md:text-right">
+                  <p class="text-base font-semibold text-gray-800">{{ booking.totalFare | currency:'INR' }}</p>
+                  <p class="text-sm text-gray-500 mt-1">Booking ID: {{ booking.bookingId }}</p>
+                  <button (click)="openTicket(booking.bookingId)" class="mt-3 px-5 py-2 rounded-xl bg-gray-800 text-white">
+                    View Ticket
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</main>
+
+<app-footer-component></app-footer-component>

@@ -1,0 +1,105 @@
+<main class="page-wrapper min-h-screen">
+  <app-navbar-after-login></app-navbar-after-login>
+
+ 
+  <section class="hero-section">
+   
+    <div class="hero-content">
+      <h1 class="hero-title text-center">Ready To Take Off?</h1>   
+      <div class="search-card min-w-[90vw] rounded-xl min-h-[38vh] p-8 mx-auto mt-[30vh]" [formGroup]="searchForm">
+
+        <div class="">
+            <h2 class="text-2xl text-gray-800 font-semibold">Search Flights</h2>
+            <p class="text-lg text-gray-600">Find the best deals at the lowest price</p>
+        </div>
+
+        <div class="search-fields">
+          <div class="field-group">
+            <label for="departingAirport" class="field-label">
+               Departing From
+            </label>
+            <div class="select-wrapper">
+              <select id="departingAirport" formControlName="departingAirport" class="field-select"
+                [class.invalid]="searchForm.get('departingAirport')?.invalid && searchForm.get('departingAirport')?.touched">
+                <option value="" disabled selected>Select departure airport</option>
+                @for (airport of airports; track $index) {
+                  <option [value]="airport.city">
+                    {{ airport.airportName }} ({{ airport.iataCode }}) - {{ airport.city }}
+                  </option>
+                }
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+            @if (searchForm.get('departingAirport')?.invalid && searchForm.get('departingAirport')?.touched) {
+              <span class="field-error">Please select a departure airport</span>
+            }
+          </div>
+
+         
+          <div class="field-group">
+            <label for="arrivalAirport" class="field-label">
+              <span class="field-icon"></span> Arriving At
+            </label>
+            <div class="select-wrapper">
+              <select id="arrivalAirport" formControlName="arrivalAirport" class="field-select"
+                [class.invalid]="searchForm.get('arrivalAirport')?.invalid && searchForm.get('arrivalAirport')?.touched">
+                <option value="" disabled selected>Select arrival airport</option>
+                @for (airport of airports; track $index) {
+                  <option [value]="airport.city">
+                    {{ airport.airportName }} ({{ airport.iataCode  }})- {{airport.city}}
+                  </option>
+                }
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+            @if (searchForm.get('arrivalAirport')?.invalid && searchForm.get('arrivalAirport')?.touched) {
+              <span class="field-error">Please select an arrival airport</span>
+            }
+          </div>
+
+          
+          <div class="field-group">
+            <label for="departureDate" class="field-label">
+              <span class="field-icon"></span> Departure Date
+            </label>
+            <p-datepicker
+             placeholder="dd/mm/yyyy"
+              inputId="departureDate"
+              formControlName="departureDate"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              [minDate]="minDate"
+              [inputStyleClass]="'field-input ' + (searchForm.get('departureDate')?.invalid && searchForm.get('departureDate')?.touched ? 'invalid' : '')"
+              Class="w-full custom-datepicker"
+            ></p-datepicker>
+            @if (searchForm.get('departureDate')?.invalid && searchForm.get('departureDate')?.touched) {
+              <span class="field-error">Please select a departure date</span>
+            }
+          </div>
+
+       
+        <div class="field-group search-btn-group pt-0 m-0">
+          <button type="button" class="search-btn" (click)="onSearch()" [disabled]="isLoading">
+            @if(!isLoading){
+
+                <span >
+                  <span class="pi pi-search"></span>
+                  Search Flights
+                </span>
+            }
+            @if(isLoading){
+
+                <span >
+                  <i class="pi pi-spin pi-spinner"></i>
+                </span>
+            }
+        
+          </button>
+        </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<app-footer-component></app-footer-component>

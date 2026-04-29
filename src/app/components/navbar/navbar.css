@@ -1,0 +1,52 @@
+/* ── Drawer: force white background & dark text ─────────────────────── */
+:host ::ng-deep .p-drawer {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+:host ::ng-deep .p-drawer-header {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+:host ::ng-deep .p-drawer-title {
+  color: #1f2937 !important;
+  font-weight: 700;
+}
+
+:host ::ng-deep .p-drawer-content {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+:host ::ng-deep .p-drawer-close-button {
+  color: #1f2937 !important;
+  background: transparent !important;
+}
+
+:host ::ng-deep .p-drawer-close-button:hover {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+  border-radius: 0.5rem;
+}
+
+/* ── Hamburger button ───────────────────────────────────────────────── */
+:host ::ng-deep .hamburger-btn.p-button {
+  background-color: transparent !important;
+  color: #1f2937 !important;
+  border: 1.5px solid #d1d5db !important;
+  border-radius: 0.5rem !important;
+  box-shadow: none !important;
+}
+
+:host ::ng-deep .hamburger-btn.p-button:hover {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+  border-color: #9ca3af !important;
+}
+
+:host ::ng-deep .hamburger-btn .p-button-icon {
+  color: #1f2937 !important;
+  font-size: 1.15rem;
+}
